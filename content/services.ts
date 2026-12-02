@@ -12,7 +12,7 @@ export const services: Service[] = [
     short:
       "HD cameras, recorders and secure phone viewing for shops, homes, offices and sites.",
     icon: "cctv",
-    heroImage: "/images/projects/cctv-office-reception.jpg",
+    // TODO: add heroImage once there is a CCTV photo with client permission
     features: [
       "Free site survey to plan camera positions and blind spots",
       "HD indoor and outdoor cameras with night vision",

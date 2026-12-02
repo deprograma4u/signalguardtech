@@ -46,9 +46,8 @@ export default function KitPage() {
             <CameraFeedTile
               cam="CAM 08"
               label="No scan line"
-              src="/images/projects/cctv-residence-kitchen.jpg"
-              alt="CCTV view of a residential kitchen we installed"
-              imageClassName="scale-[1.15]"
+              src="/images/projects/starlink-mount-bracket.jpg"
+              alt="Steel bracket holding a Starlink dish we mounted"
               scan={false}
             />
           </div>

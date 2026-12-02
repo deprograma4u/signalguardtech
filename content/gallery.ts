@@ -18,18 +18,18 @@ export type GalleryImage = {
 
 export const gallery: GalleryImage[] = [
   {
-    src: "/images/projects/cctv-office-reception.jpg",
-    alt: "CCTV camera view covering an office reception desk",
-    caption: "CCTV · Office reception",
-    width: 1080,
-    height: 810,
+    src: "/images/projects/starlink-power-supply.jpg",
+    alt: "Starlink power supply and cabling",
+    caption: "Starlink · Power and cabling",
+    width: 480,
+    height: 180,
   },
   {
-    src: "/images/projects/cctv-residence-kitchen.jpg",
-    alt: "CCTV camera view covering a residential kitchen",
-    caption: "CCTV · Residence",
-    width: 1080,
-    height: 810,
+    src: "/images/projects/starlink-mount-bracket.jpg",
+    alt: "Steel bracket holding a Starlink dish on a mast",
+    caption: "Starlink · Mount bracket",
+    width: 357,
+    height: 270,
   },
   {
     src: "/images/projects/starlink-tower-mount.jpg",
