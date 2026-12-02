@@ -40,6 +40,7 @@ export default function KitPage() {
             <NetworkTile
               id="NET 01"
               label="Router"
+              status="Online"
               src="/images/projects/starlink-router-closeup.jpg"
               alt="Starlink router and power supply we set up on a desk"
               imageClassName="object-[50%_35%]"
@@ -47,7 +48,7 @@ export default function KitPage() {
             <CameraFeedTile
               cam="CAM 08"
               label="No scan line"
-              src="/images/projects/starlink-mount-bracket.jpg"
+              src="/images/projects/starlink-bracket-detail.jpg"
               alt="Steel bracket holding a Starlink dish we mounted"
               scan={false}
             />

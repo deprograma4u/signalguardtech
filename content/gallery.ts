@@ -25,11 +25,11 @@ export const gallery: GalleryImage[] = [
     height: 180,
   },
   {
-    src: "/images/projects/starlink-mount-bracket.jpg",
-    alt: "Steel bracket holding a Starlink dish on a mast",
+    src: "/images/projects/starlink-bracket-detail.jpg",
+    alt: "Base plate of a Starlink dish bracket bolted to a mast",
     caption: "Starlink · Mount bracket",
-    width: 357,
-    height: 270,
+    width: 600,
+    height: 450,
   },
   {
     src: "/images/projects/starlink-tower-mount.jpg",

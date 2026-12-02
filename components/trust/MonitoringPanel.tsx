@@ -18,6 +18,7 @@ const tiles = [
   {
     id: "NET 01",
     label: "Router",
+    status: "Online",
     src: "/images/projects/starlink-router-closeup.jpg",
     alt: "Starlink router we set up",
     imageClassName: "object-[50%_55%]",
@@ -25,6 +26,7 @@ const tiles = [
   {
     id: "NET 02",
     label: "Power",
+    status: "Powered",
     src: "/images/projects/starlink-power-supply.jpg",
     alt: "Starlink power supply and cabling we set up",
     imageClassName: "",
@@ -32,13 +34,15 @@ const tiles = [
   {
     id: "NET 03",
     label: "Bracket",
-    src: "/images/projects/starlink-mount-bracket.jpg",
-    alt: "Steel bracket holding a Starlink dish we mounted",
+    status: "Installed",
+    src: "/images/projects/starlink-bracket-detail.jpg",
+    alt: "Base plate of a Starlink dish bracket we installed",
     imageClassName: "",
   },
   {
     id: "NET 04",
     label: "Mast",
+    status: "Aligned",
     src: "/images/projects/starlink-tower-mount.jpg",
     alt: "Starlink dishes we mounted on a steel mast",
     imageClassName: "object-[50%_45%]",
