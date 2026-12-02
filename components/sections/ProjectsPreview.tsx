@@ -51,10 +51,14 @@ export function ProjectsPreview() {
         )}
       </div>
 
-      {/* Big tile + 4 small fills a 4×2 grid on desktop, 2 columns on mobile */}
+      {/*
+        5 tiles: big tile + 4 small fills a 4×2 grid on desktop.
+        Any other count: equal tiles (2 columns on mobile, 4 on desktop),
+        so there is never an empty gap.
+      */}
       <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {tiles.map((t, i) => {
-          const big = i === 0;
+          const big = tiles.length === 5 && i === 0;
           return (
             <li
               key={t.key}

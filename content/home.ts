@@ -4,7 +4,7 @@
  */
 
 export const hero = {
-  status: "Systems secured across Northern Ghana",
+  status: "Serving Tamale & Northern Ghana",
   headline: ["Security You Can See.", "Systems You Can Trust."],
   subline:
     "CCTV installation and SignalGuard POS from one team in Tamale. Take both together and save on the Business Bundle.",

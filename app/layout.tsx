@@ -10,7 +10,10 @@ import "./globals.css";
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  // 600: buttons and card titles. Inter is a variable font, so every weight
+  // comes from the same file: listing 600 adds no bytes, it just stops the
+  // browser faking bold. display defaults to "swap" in next/font.
+  weight: ["400", "500", "600"],
 });
 
 const montserrat = Montserrat({
@@ -22,7 +25,8 @@ const montserrat = Montserrat({
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
-  weight: ["500"],
+  // 500: status labels; 600: camera labels (same variable file)
+  weight: ["500", "600"],
   // Only used for small status labels: don't compete with the main fonts.
   preload: false,
 });

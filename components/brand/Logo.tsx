@@ -20,9 +20,13 @@ export function Logo({ className }: { className?: string }) {
       <span className="relative grid size-9 place-items-center rounded-full bg-cyan-400/10 ring-1 ring-cyan-400/40">
         <ShieldCheck className="size-5 text-cyan-400" aria-hidden />
       </span>
-      <span>
-        Signal<span className="text-cyan-400">Guard</span>
-        <span className="sr-only"> Technologies</span>
+      <span className="flex flex-col leading-none">
+        <span>
+          Signal<span className="text-cyan-400">Guard</span>
+        </span>
+        <span className="mt-1 text-[9px] font-semibold tracking-[0.32em] text-white/55">
+          TECHNOLOGIES
+        </span>
       </span>
     </Link>
   );

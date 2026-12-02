@@ -3,7 +3,6 @@
 import dynamic from "next/dynamic";
 import { Menu } from "lucide-react";
 import { useRef, useState } from "react";
-import { Button } from "@/components/ui/button";
 
 /*
  * The menu panel (Radix Dialog + all nav links) is code-split: it downloads
@@ -21,11 +20,14 @@ export function MobileMenu() {
 
   return (
     <>
-      <Button
+      {/*
+        Plain <button> rather than the shadcn Button: that would pull
+        tailwind-merge (~10 KB) into the initial bundle for one icon button.
+      */}
+      <button
         ref={buttonRef}
-        variant="ghost"
-        size="icon"
-        className="size-11 text-white lg:hidden"
+        type="button"
+        className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-white transition-colors hover:bg-white/10 lg:hidden"
         aria-label="Open menu"
         aria-haspopup="dialog"
         aria-expanded={open}
@@ -37,8 +39,8 @@ export function MobileMenu() {
           setOpen(true);
         }}
       >
-        <Menu className="size-6" />
-      </Button>
+        <Menu aria-hidden className="size-6" />
+      </button>
       {requested && (
         <MobileMenuSheet open={open} onOpenChange={setOpen} returnFocusTo={buttonRef} />
       )}

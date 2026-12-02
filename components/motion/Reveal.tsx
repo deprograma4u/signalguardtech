@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
+import { cx } from "@/lib/cx";
 
 /**
  * Subtle fade-and-rise when content scrolls into view.
@@ -54,7 +54,7 @@ export function Reveal({
       ref={ref}
       data-reveal={state}
       style={state === "shown" && delay ? { transitionDelay: `${delay}ms` } : undefined}
-      className={cn(
+      className={cx(
         "transition-[opacity,translate] duration-700 ease-out data-[reveal=hidden]:translate-y-4 data-[reveal=hidden]:opacity-0 data-[reveal=hidden]:duration-0",
         className,
       )}

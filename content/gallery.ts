@@ -2,7 +2,8 @@
  * Approved photos from our own installations (public/images/projects).
  * Used by the home "Recent work" gallery until content/projects.ts has
  * consented, captioned projects. Generic captions only: no client names
- * or locations (Security Promise #2).
+ * or locations (Security Promise #2), and never a whole camera layout,
+ * signage or identifiable people.
  */
 export type GalleryImage = {
   src: string;
@@ -16,13 +17,6 @@ export type GalleryImage = {
 };
 
 export const gallery: GalleryImage[] = [
-  {
-    src: "/images/projects/cctv-16-camera-site.jpg",
-    alt: "Recorder screen showing 16 live camera views from a multi-building site we installed",
-    caption: "16-camera CCTV system",
-    width: 1080,
-    height: 810,
-  },
   {
     src: "/images/projects/cctv-office-reception.jpg",
     alt: "CCTV camera view covering an office reception desk",
@@ -46,11 +40,11 @@ export const gallery: GalleryImage[] = [
     focus: "50% 40%",
   },
   {
-    src: "/images/projects/starlink-router-setup.jpg",
+    // Cropped copy: the original shows a person reflected in the mirror
+    src: "/images/projects/starlink-router-closeup.jpg",
     alt: "Starlink router and power supply set up with tidy cabling",
     caption: "Starlink · Router setup",
     width: 607,
-    height: 1080,
-    focus: "50% 75%",
+    height: 640,
   },
 ];

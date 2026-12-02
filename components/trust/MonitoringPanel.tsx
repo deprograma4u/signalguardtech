@@ -7,34 +7,37 @@ import { StatusPill } from "./StatusPill";
 /*
  * Approved photos only (public/images/projects). Labels are generic on purpose:
  * no client names or addresses (Security Promise #2).
- * Crops hide the TV bezels and the recorder's own burned-in overlays.
- * Clean snapshots exported straight from the NVR would look better: see PLAN.md §10.
+ * Never show a whole camera layout (e.g. an NVR multi-view): it reveals how a
+ * client's premises are covered. Crops hide the TV bezels and the recorder's
+ * burned-in overlays. Clean snapshots exported straight from the NVR would look
+ * better: see PLAN.md §10.
+ * Labels stay short so none are cut off in a ~270px tile at desktop width.
  */
 const feeds = [
   {
     cam: "CAM 01",
-    label: "Office · Reception",
+    label: "Front Desk",
     src: "/images/projects/cctv-office-reception.jpg",
     alt: "CCTV view of an office reception desk we installed",
     imageClassName: "scale-[1.18] object-[50%_60%]",
   },
   {
     cam: "CAM 02",
-    label: "Residence · Kitchen",
+    label: "Kitchen",
     src: "/images/projects/cctv-residence-kitchen.jpg",
     alt: "CCTV view of a residential kitchen we installed",
     imageClassName: "scale-[1.15] object-[50%_55%]",
   },
   {
-    cam: "NVR",
-    label: "Site · 16 channels",
-    src: "/images/projects/cctv-16-camera-site.jpg",
-    alt: "Recorder screen showing 16 camera views from a site we installed",
-    imageClassName: "scale-[1.3] object-[50%_45%]",
+    cam: "NET 01",
+    label: "Router",
+    src: "/images/projects/starlink-router-closeup.jpg",
+    alt: "Starlink router and power supply we set up",
+    imageClassName: "object-[50%_55%]",
   },
   {
-    cam: "NET 01",
-    label: "Starlink · Mast",
+    cam: "NET 02",
+    label: "Mast",
     src: "/images/projects/starlink-tower-mount.jpg",
     alt: "Starlink dishes we mounted on a steel mast",
     imageClassName: "object-[50%_45%]",

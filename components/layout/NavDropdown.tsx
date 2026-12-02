@@ -1,29 +1,29 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
-import { Icon } from "@/components/icons";
-import { cn } from "@/lib/utils";
-import type { DropdownItem } from "./nav-data";
+import { cx } from "@/lib/cx";
 
 /**
  * Disclosure-style dropdown (button + list of links), which is the right
  * pattern for site navigation (not role="menu"). Opens on click/Enter/Space
  * and on hover for mouse users; closes on Escape, outside click, focus leaving
  * and route change.
+ *
+ * The panel's links and icons are rendered on the server and passed as
+ * `children`, so the service/software copy and icon set stay out of the
+ * browser bundle. This component only owns the open/closed state.
  */
 export function NavDropdown({
   label,
-  items,
-  allHref,
-  allLabel,
+  activePrefixes,
+  children,
 }: {
   label: string;
-  items: DropdownItem[];
-  allHref: string;
-  allLabel: string;
+  /** Paths that mark this menu as the current section */
+  activePrefixes: string[];
+  children: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
@@ -57,7 +57,7 @@ export function NavDropdown({
     };
   }, [open]);
 
-  const active = items.some((i) => pathname.startsWith(i.href)) || pathname === allHref;
+  const active = activePrefixes.some((p) => pathname.startsWith(p));
 
   return (
     <div
@@ -75,7 +75,7 @@ export function NavDropdown({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((o) => !o)}
-        className={cn(
+        className={cx(
           "inline-flex min-h-11 items-center gap-1 rounded-md px-3 text-sm font-medium text-white/80 transition-colors hover:text-white",
           (open || active) && "text-white",
         )}
@@ -83,7 +83,7 @@ export function NavDropdown({
         {label}
         <ChevronDown
           aria-hidden
-          className={cn("size-4 transition-transform", open && "rotate-180")}
+          className={cx("size-4 transition-transform", open && "rotate-180")}
         />
       </button>
 
@@ -91,38 +91,10 @@ export function NavDropdown({
       <div
         id={panelId}
         hidden={!open}
-        className="absolute top-full left-1/2 z-50 w-[22rem] -translate-x-1/2 pt-2"
+        className="absolute top-full left-1/2 z-50 w-88 -translate-x-1/2 pt-2"
       >
         <div className="rounded-2xl border border-white/10 bg-ink-950/95 p-2 shadow-2xl shadow-black/40 backdrop-blur-xl">
-          <ul>
-            {items.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="flex gap-3 rounded-xl p-3 transition-colors hover:bg-white/5"
-                >
-                  <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-lg bg-cyan-400/10 text-cyan-400 ring-1 ring-cyan-400/20">
-                    <Icon name={item.icon} className="size-4.5" />
-                  </span>
-                  <span>
-                    <span className="block text-sm font-semibold text-white">
-                      {item.label}
-                    </span>
-                    <span className="line-clamp-2 text-xs leading-relaxed text-white/60">
-                      {item.description}
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <Link
-            href={allHref}
-            className="mt-1 flex min-h-11 items-center justify-between rounded-xl border-t border-white/10 px-3 text-sm font-medium text-cyan-400 hover:bg-white/5"
-          >
-            {allLabel}
-            <ArrowRight aria-hidden className="size-4" />
-          </Link>
+          {children}
         </div>
       </div>
     </div>

@@ -39,7 +39,7 @@ export default function KitPage() {
             <CameraFeedTile
               cam="CAM 07"
               label="Network · Router"
-              src="/images/projects/starlink-router-setup.jpg"
+              src="/images/projects/starlink-router-closeup.jpg"
               alt="Starlink router and power supply we set up on a desk"
               imageClassName="object-[50%_35%]"
             />

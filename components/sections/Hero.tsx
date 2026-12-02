@@ -12,7 +12,9 @@ import { buildWhatsAppLink, telHref } from "@/lib/whatsapp";
 /**
  * Dark "control room" hero. The h1 is plain server-rendered text (likely the
  * mobile LCP element) and is never animated, so nothing delays it.
- * On mobile the monitoring panel stacks below the CTAs.
+ * On mobile the monitoring panel stacks below the CTAs. No entrance animation
+ * on anything here: it all paints with the first frame. `data-hero` lets
+ * FloatingWhatsApp hide while the hero is in view.
  */
 export function Hero() {
   return (
@@ -20,24 +22,25 @@ export function Hero() {
       variant="glass"
       glow="right"
       spacing="none"
-      className="pt-10 pb-14 sm:pt-14 sm:pb-20 lg:pt-20 lg:pb-24"
+      className="pt-7 pb-14 sm:pt-14 sm:pb-20 lg:pt-20 lg:pb-24"
       aria-labelledby="hero-title"
-      containerClassName="grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14"
+      data-hero
+      containerClassName="grid items-center gap-7 sm:gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14"
     >
       <div>
         <StatusPill>{hero.status}</StatusPill>
         <h1
           id="hero-title"
-          className="mt-5 text-[2.5rem] leading-[1.08] font-bold text-balance sm:text-5xl lg:text-6xl"
+          className="mt-4 text-4xl leading-[1.1] font-bold text-balance sm:mt-5 sm:text-5xl sm:leading-[1.08] lg:text-6xl"
         >
           <span className="block">{hero.headline[0]}</span>
           <span className="block text-cyan-400">{hero.headline[1]}</span>
         </h1>
-        <p className="mt-5 max-w-xl text-lg leading-relaxed text-pretty text-white/75">
+        <p className="mt-4 max-w-xl text-base leading-relaxed text-pretty text-white/75 sm:mt-5 sm:text-lg">
           {hero.subline}
         </p>
 
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row">
           <Button asChild size="lg" className="h-12 px-6 text-base font-semibold">
             <Link href={site.routes.bundle}>
               {hero.primaryCta}
@@ -56,7 +59,7 @@ export function Hero() {
           </Button>
         </div>
 
-        <p className="mt-5 flex items-center gap-2 text-sm text-white/65">
+        <p className="mt-3 flex items-center gap-2 text-sm text-white/65 sm:mt-5">
           <Phone aria-hidden className="size-4 text-cyan-400" />
           Prefer to talk? Call
           <a

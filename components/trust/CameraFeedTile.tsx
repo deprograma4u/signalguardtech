@@ -2,11 +2,11 @@
 
 import Image from "next/image";
 import { formatDvrTime, useClock } from "@/lib/use-clock";
-import { cn } from "@/lib/utils";
+import { cx } from "@/lib/cx";
 
 /**
  * A real install photo styled as a live camera feed: CAM label, ● REC dot,
- * ticking Ghana-time timestamp, viewfinder corners and a one-off scan line.
+ * Ghana-time timestamp (HH:MM, ticks each minute), viewfinder corners and a one-off scan line.
  */
 export function CameraFeedTile({
   src,
@@ -41,7 +41,7 @@ export function CameraFeedTile({
 
   return (
     <figure
-      className={cn(
+      className={cx(
         "relative aspect-video overflow-hidden rounded-xl bg-ink-950 ring-1 ring-white/10",
         className,
       )}
@@ -53,7 +53,7 @@ export function CameraFeedTile({
         sizes={sizes}
         loading={load === "lazy" ? "lazy" : "eager"}
         fetchPriority={load === "high" ? "high" : undefined}
-        className={cn("object-cover saturate-[0.8]", imageClassName)}
+        className={cx("object-cover saturate-[0.8]", imageClassName)}
       />
       {/* Cool blue grade so photos from different jobs feel consistent */}
       <div aria-hidden className="absolute inset-0 bg-blue-700/25 mix-blend-soft-light" />
@@ -80,7 +80,8 @@ export function CameraFeedTile({
       <figcaption className="absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-2.5 font-mono text-[10px] leading-tight tracking-wider text-white uppercase sm:text-[11px]">
         <span className="min-w-0 truncate drop-shadow">
           <span className="font-semibold">{cam}</span>
-          <span className="text-white/75"> · {label}</span>
+          {/* Tiles are ~150px wide on phones: show the label from sm up */}
+          <span className="hidden text-white/75 sm:inline"> · {label}</span>
         </span>
         <span className="inline-flex shrink-0 items-center gap-1 rounded bg-black/40 px-1.5 py-0.5 text-red-300">
           <span aria-hidden className="size-1.5 rounded-full bg-red-500 motion-safe:animate-rec" />
@@ -92,7 +93,7 @@ export function CameraFeedTile({
         aria-hidden
         className="absolute bottom-2.5 left-2.5 font-mono text-[10px] tracking-wider text-white/85 tabular-nums drop-shadow sm:text-[11px]"
       >
-        {now === null ? "--/--/---- --:--:--" : formatDvrTime(now)}
+        {now === null ? "--/--/---- --:--" : formatDvrTime(now)}
       </time>
     </figure>
   );
