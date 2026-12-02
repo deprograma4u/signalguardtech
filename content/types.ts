@@ -46,7 +46,8 @@ export type Service = {
   idealFor: string[];
   packages?: { name: string; includes: string[]; priceFrom?: string }[];
   faqs: Faq[];
-  seo: Seo;
+  /** The page title is always "<title> in Tamale", built in app/services/[slug]/page.tsx */
+  seo: Omit<Seo, "title">;
 };
 
 export type SoftwareStatus = "available" | "coming-soon" | "custom";

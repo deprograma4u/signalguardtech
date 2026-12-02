@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { services } from "./content/services";
 
 const isDev = process.env.NODE_ENV === "development";
 
@@ -47,6 +48,14 @@ const securityHeaders = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
 ];
 
+/**
+ * Unknown /services/<slug> URLs must return HTTP 404. With Cache Components the
+ * page's own notFound() runs after the static shell is sent (status 200, a "soft
+ * 404") and `dynamicParams = false` isn't available, so unknown slugs are
+ * rewritten to a path that doesn't exist before the route is matched.
+ */
+const knownServices = services.map((s) => `${s.slug}$`).join("|");
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
@@ -61,6 +70,18 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: `/services/:slug((?!(?:${knownServices}))[^/]+)`,
+          destination: "/404-unknown-service",
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

@@ -74,7 +74,12 @@ export function NavDropdown({
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
-        onClick={() => setOpen((o) => !o)}
+        // A mouse has already opened the menu by hovering, so a click must not
+        // toggle it shut again. Touch and keyboard toggle.
+        onClick={(e) => {
+          const mouse = (e.nativeEvent as PointerEvent).pointerType === "mouse";
+          setOpen((o) => mouse || !o);
+        }}
         className={cx(
           "inline-flex min-h-11 items-center gap-1 rounded-md px-3 text-sm font-medium text-white/80 transition-colors hover:text-white",
           (open || active) && "text-white",

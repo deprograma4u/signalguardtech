@@ -78,7 +78,6 @@ export const services: Service[] = [
       },
     ],
     seo: {
-      title: "CCTV Installation in Tamale",
       description:
         "Professional CCTV camera installation in Tamale and across Ghana. HD cameras, secure phone viewing, neat cabling and after-sales support.",
       keywords: [
@@ -121,7 +120,6 @@ export const services: Service[] = [
       },
     ],
     seo: {
-      title: "DStv, GoTV & Satellite TV Installation in Tamale",
       description:
         "DStv, GoTV and Multi TV installation, dish alignment and troubleshooting in Tamale and across Northern Ghana.",
       keywords: [
@@ -164,7 +162,6 @@ export const services: Service[] = [
       },
     ],
     seo: {
-      title: "Intercom Installation in Tamale",
       description:
         "Audio and video intercom installation for homes, compounds and offices in Tamale and across Ghana.",
       keywords: [
@@ -208,7 +205,6 @@ export const services: Service[] = [
       },
     ],
     seo: {
-      title: "Starlink Installation & Networking in Northern Ghana",
       description:
         "Starlink installation, Wi-Fi coverage and network cabling in Tamale and the Northern Region.",
       keywords: [
@@ -250,7 +246,6 @@ export const services: Service[] = [
       },
     ],
     seo: {
-      title: "POS & Business Software in Ghana",
       description:
         "SignalGuard POS and custom management systems for Ghanaian businesses, installed and supported from Tamale.",
       keywords: [

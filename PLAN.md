@@ -445,9 +445,11 @@ export const site = {
 - [ ] **Re-run Lighthouse Performance after the first Vercel deploy** (PageSpeed Insights). Local Lighthouse 13.6 can't trace Chrome/Edge 158 (NO_NAVSTART)
 
 ### Phase 3: Services (1–2 days)
-- [ ] `/services` overview
-- [ ] `/services/[slug]` with `generateStaticParams` and `generateMetadata`
-- [ ] FAQ accordion + FAQ JSON-LD
+- [x] `/services` overview
+- [x] `/services/[slug]` with `generateStaticParams` and `generateMetadata`
+- [x] FAQ accordion + FAQ JSON-LD (native `<details>`, plus BreadcrumbList JSON-LD)
+- [x] Branded 404 page, true 404 status for unknown service slugs (rewrite in `next.config.ts`)
+- [x] `app/sitemap.ts` and `app/robots.ts` for built routes (add each new page to the sitemap as it ships)
 
 ### Phase 3b: Software & Business Bundle (1–2 days)
 - [ ] `/software` catalogue with status badges and demo links

@@ -1,10 +1,10 @@
 import { services } from "@/content/services";
 import { site } from "@/content/site";
+import { JsonLd } from "./JsonLd";
 
 /**
  * LocalBusiness structured data (PLAN.md §7), rendered once in the root layout.
  * Only facts we actually have: no opening hours, ratings or geo until confirmed.
- * Escapes "<" as the Next.js JSON-LD guide recommends.
  */
 export function LocalBusinessJsonLd() {
   const jsonLd = {
@@ -37,16 +37,13 @@ export function LocalBusinessJsonLd() {
     sameAs: [site.socials.facebook.url, site.socials.instagram.url],
     makesOffer: services.map((s) => ({
       "@type": "Offer",
-      itemOffered: { "@type": "Service", name: s.title },
+      itemOffered: {
+        "@type": "Service",
+        name: s.title,
+        url: `${site.url}${site.routes.services}/${s.slug}`,
+      },
     })),
   };
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-      }}
-    />
-  );
+  return <JsonLd data={jsonLd} />;
 }

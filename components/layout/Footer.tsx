@@ -51,6 +51,11 @@ export async function Footer() {
         <nav aria-label="Services">
           <h2 className={headingClass}>Services</h2>
           <ul>
+            <li>
+              <Link href={site.routes.services} className={linkClass}>
+                All services
+              </Link>
+            </li>
             {services.map((s) => (
               <li key={s.slug}>
                 <Link href={`${site.routes.services}/${s.slug}`} className={linkClass}>
