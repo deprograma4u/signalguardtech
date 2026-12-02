@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Dark "control room" sections (hero, bundle band, footer) get the `dark`
+ * class, so shadcn components inside them switch to the dark token set.
+ */
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------ */
+/* Brand tokens (PLAN.md §2 / §2b). Hex values are approximations      */
+/* from the flyer: confirm against the original logo file.             */
+/* Usage: bg-navy-900, text-cyan-400, bg-orange-500, font-heading ...  */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-ink-950: #050e22; /* near-black base of the hero gradient */
+  --color-navy-950: #06173a;
+  --color-navy-900: #0a2a5e;
+  --color-blue-700: #1450a3;
+  --color-blue-500: #1e73d8;
+  --color-cyan-400: #3fb6f2;
+  --color-orange-500: #f28c1e;
+  --color-orange-600: #d9730a;
+  --color-slate-50: #f5f8fc;
+  --color-slate-100: #eef3fa;
+
+  --radius-tile: 1rem; /* rounded image tiles, ~16px */
+
+  /* Motion: slow and purposeful. Disabled under prefers-reduced-motion. */
+  --animate-scan: scan 2.8s ease-in-out 0.5s 1 both;
+  --animate-rec: rec 1.6s ease-in-out infinite;
+  --animate-status: status 2.4s ease-in-out infinite;
+
+  @keyframes scan {
+    0% { transform: translateY(-100%); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(700%); opacity: 0; }
+  }
+  @keyframes rec {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
+  }
+  @keyframes status {
+    0%, 100% { box-shadow: 0 0 0 0 rgb(63 182 242 / 0.55); }
+    70% { box-shadow: 0 0 0 6px rgb(63 182 242 / 0); }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-montserrat);
+  --font-mono: var(--font-jetbrains-mono);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * shadcn semantic tokens mapped to the brand.
+ * primary = orange (CTAs only). Text on orange is dark navy: white on
+ * #F28C1E / #D9730A fails WCAG AA contrast, navy on orange passes (~7:1).
+ * ring = cyan focus ring everywhere.
+ */
+:root {
+  --background: #f5f8fc;
+  --foreground: #06173a;
+  --card: #ffffff;
+  --card-foreground: #06173a;
+  --popover: #ffffff;
+  --popover-foreground: #06173a;
+  --primary: #f28c1e;
+  --primary-foreground: #06173a;
+  --secondary: #eef3fa;
+  --secondary-foreground: #0a2a5e;
+  --muted: #eef3fa;
+  --muted-foreground: #44546f;
+  --accent: #eef3fa;
+  --accent-foreground: #0a2a5e;
+  --destructive: #c62828;
+  --border: #d6e0ee;
+  --input: #c3d0e3;
+  --ring: #3fb6f2;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #050e22;
+  --foreground: #ffffff;
+  --card: rgb(255 255 255 / 0.04);
+  --card-foreground: #ffffff;
+  --popover: #0a2a5e;
+  --popover-foreground: #ffffff;
+  --primary: #f28c1e;
+  --primary-foreground: #06173a;
+  --secondary: rgb(255 255 255 / 0.08);
+  --secondary-foreground: #ffffff;
+  --muted: rgb(255 255 255 / 0.06);
+  --muted-foreground: #a9bad3;
+  --accent: rgb(255 255 255 / 0.08);
+  --accent-foreground: #ffffff;
+  --destructive: #ff6b6b;
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.15);
+  --ring: #3fb6f2;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading tracking-tight;
+  }
+  /* Visible cyan focus ring on every interactive element (PLAN.md §8). */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-cyan-400;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
