@@ -5,6 +5,7 @@ import { CameraFeedTile } from "@/components/trust/CameraFeedTile";
 import { GlassCard } from "@/components/trust/GlassCard";
 import { GridBackground } from "@/components/trust/GridBackground";
 import { MonitoringPanel } from "@/components/trust/MonitoringPanel";
+import { NetworkTile } from "@/components/trust/NetworkTile";
 import { StatusPill } from "@/components/trust/StatusPill";
 import { securityPromise } from "@/content/promise";
 
@@ -34,11 +35,11 @@ export default function KitPage() {
           <MonitoringPanel className="max-w-xl" />
         </Section>
 
-        <Section title="CameraFeedTile">
+        <Section title="NetworkTile and CameraFeedTile">
           <div className="grid max-w-xl gap-3 sm:grid-cols-2">
-            <CameraFeedTile
-              cam="CAM 07"
-              label="Network · Router"
+            <NetworkTile
+              id="NET 01"
+              label="Router"
               src="/images/projects/starlink-router-closeup.jpg"
               alt="Starlink router and power supply we set up on a desk"
               imageClassName="object-[50%_35%]"

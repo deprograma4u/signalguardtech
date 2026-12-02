@@ -1,7 +1,7 @@
 import { Receipt, TrendingUp } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { CameraFeedTile } from "./CameraFeedTile";
 import { GlassCard } from "./GlassCard";
+import { NetworkTile } from "./NetworkTile";
 import { StatusPill } from "./StatusPill";
 
 /*
@@ -14,30 +14,30 @@ import { StatusPill } from "./StatusPill";
  * better: see PLAN.md §10.
  * Labels stay short so none are cut off in a ~270px tile at desktop width.
  */
-const feeds = [
+const tiles = [
   {
-    cam: "NET 01",
+    id: "NET 01",
     label: "Router",
     src: "/images/projects/starlink-router-closeup.jpg",
     alt: "Starlink router we set up",
     imageClassName: "object-[50%_55%]",
   },
   {
-    cam: "NET 02",
+    id: "NET 02",
     label: "Power",
     src: "/images/projects/starlink-power-supply.jpg",
     alt: "Starlink power supply and cabling we set up",
     imageClassName: "",
   },
   {
-    cam: "NET 03",
+    id: "NET 03",
     label: "Bracket",
     src: "/images/projects/starlink-mount-bracket.jpg",
     alt: "Steel bracket holding a Starlink dish we mounted",
     imageClassName: "",
   },
   {
-    cam: "NET 04",
+    id: "NET 04",
     label: "Mast",
     src: "/images/projects/starlink-tower-mount.jpg",
     alt: "Starlink dishes we mounted on a steel mast",
@@ -45,14 +45,17 @@ const feeds = [
   },
 ] as const;
 
-/** Hero centrepiece: CCTV feeds + a POS widget, so the bundle is visible at a glance. */
+/**
+ * Hero centrepiece: equipment tiles + a POS widget. These photos are network
+ * gear, so they use NetworkTile; switch to CameraFeedTile for real camera photos.
+ */
 export function MonitoringPanel({
   className,
   aboveFold = false,
 }: {
   className?: string;
   /**
-   * True in the hero: the first feed loads with high priority (likely desktop LCP).
+   * True in the hero: the first tile loads with high priority (likely desktop LCP).
    * The rest stay lazy so they don't compete with CSS for bandwidth on mobile
    * data (eager images get a <link rel=preload> each).
    */
@@ -68,10 +71,10 @@ export function MonitoringPanel({
       </div>
 
       <div className="grid grid-cols-2 gap-2">
-        {feeds.map((f, i) => (
-          <CameraFeedTile
-            key={f.cam}
-            {...f}
+        {tiles.map((t, i) => (
+          <NetworkTile
+            key={t.id}
+            {...t}
             sizes="(min-width: 1024px) 270px, (min-width: 640px) 45vw, 46vw"
             load={aboveFold && i === 0 ? "high" : "lazy"}
           />
