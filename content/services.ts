@@ -3,7 +3,8 @@ import type { Service } from "./types";
 
 /**
  * The five official services (PLAN.md §3).
- * Copy avoids prices, durations and warranty lengths until the owner confirms them.
+ * We install Starlink but are not a Starlink partner: never write "official" or
+ * "authorised". Copy avoids prices, durations and warranty lengths until the owner confirms them.
  */
 export const services: Service[] = [
   {
@@ -13,6 +14,7 @@ export const services: Service[] = [
     short:
       "HD cameras, recorders and secure phone viewing for shops, homes, offices and sites.",
     icon: "cctv",
+    process: "survey",
     supportExtras: ["cctv"],
     // TODO: add heroImage once there is a CCTV photo with client permission
     features: [
@@ -97,6 +99,7 @@ export const services: Service[] = [
     short:
       "DStv, GoTV and Multi TV dishes installed, aligned and repaired, including multi-room setups.",
     icon: "satellite-dish",
+    process: "install",
     features: [
       "New DStv, GoTV and Multi TV installations",
       "Dish alignment for a strong, stable signal",
@@ -139,6 +142,7 @@ export const services: Service[] = [
     short:
       "Audio and video intercoms so you can see and speak to visitors before you open the gate.",
     icon: "door-open",
+    process: "survey",
     features: [
       "Audio and video door intercom systems",
       "Gate and door stations with indoor monitors",
@@ -180,6 +184,7 @@ export const services: Service[] = [
     short:
       "Starlink mounting and setup, Wi-Fi coverage and wired networks for homes, offices and remote sites.",
     icon: "router",
+    process: "survey",
     heroImage: "/images/projects/starlink-tower-mount.jpg",
     features: [
       "Starlink dish mounting on roofs, poles and masts",
@@ -224,6 +229,7 @@ export const services: Service[] = [
     short:
       "SignalGuard POS and custom management software, installed and supported locally.",
     icon: "monitor-smartphone",
+    process: "setup",
     supportExtras: ["pos"],
     features: [
       "SignalGuard POS for retail and wholesale businesses",

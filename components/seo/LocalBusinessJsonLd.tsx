@@ -4,7 +4,7 @@ import { JsonLd } from "./JsonLd";
 
 /**
  * LocalBusiness structured data (PLAN.md §7), rendered once in the root layout.
- * Only facts we actually have: no opening hours, ratings or geo until confirmed.
+ * Only facts we actually have: no ratings or geo until confirmed.
  */
 export function LocalBusinessJsonLd() {
   const jsonLd = {
@@ -17,6 +17,7 @@ export function LocalBusinessJsonLd() {
     url: site.url,
     telephone: site.phones[0].e164,
     email: site.email,
+    openingHours: site.hours.schema,
     address: {
       "@type": "PostalAddress",
       addressLocality: site.location.city,

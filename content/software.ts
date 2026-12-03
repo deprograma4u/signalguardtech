@@ -1,4 +1,4 @@
-import { SUPPORT_TITLE } from "./policies";
+import { POS_SUPPORT, SUPPORT_TITLE } from "./policies";
 import type { SoftwareProduct } from "./types";
 
 /**
@@ -33,14 +33,14 @@ export const software: SoftwareProduct[] = [
     plans: [
       {
         name: "Monthly",
-        includes: ["All POS features", "Cloud backup", SUPPORT_TITLE],
+        includes: ["All POS features", "Cloud backup", POS_SUPPORT],
       },
       {
         name: "Yearly",
         includes: [
           "All POS features",
           "Cloud backup",
-          SUPPORT_TITLE,
+          POS_SUPPORT,
           "Pay once for the year",
         ],
       },

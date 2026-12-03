@@ -44,14 +44,75 @@ export function supportText(extras: SupportExtra[] = []) {
 /** CCTV and POS together: the complete definition */
 export const supportTextFull = supportText(["cctv", "pos"]);
 
-/** A service's own FAQs plus the two every service page carries */
+/** For paying POS subscribers. 30-day support is for installation work only. */
+export const POS_SUPPORT = "Ongoing support while your subscription is active";
+
+/** 30-day support for one service, plus what POS subscribers get */
+function serviceSupport(service: Service) {
+  const text = supportText(service.supportExtras);
+  return service.supportExtras?.includes("pos")
+    ? `${text} SignalGuard POS subscribers get ongoing support while the subscription is active.`
+    : text;
+}
+
+const quoteFirstText =
+  "You tell us what you need, and we agree a quote with you before any work starts.";
+
+export type ProcessKind = "survey" | "install" | "setup";
+export type ProcessContent = { title: string; steps: { title: string; body: string }[] };
+
+const handover =
+  "We walk you through the system, show you how to use it and hand over all passwords to you only. Your 30 days free support follows.";
+
+const contactAndQuote = [
+  { title: "Contact us", body: "Call or WhatsApp us and tell us what you need." },
+  { title: "Quote", body: "We agree a clear quote with you before any work starts." },
+];
+
+/**
+ * The paid survey applies to CCTV, intercom, Starlink & network installations
+ * and the Business Bundle only.
+ */
+export const processes: Record<ProcessKind, ProcessContent> = {
+  survey: {
+    title: "From site survey to handover in four steps.",
+    steps: [
+      {
+        title: "Paid site survey",
+        body: "A professional on-site assessment with a written plan and quote. The survey fee is deducted from your installation if you go ahead with us.",
+      },
+      { title: "Proposed plan & your input", body: planText },
+      {
+        title: "Installation",
+        body: "We install and test everything in the plan we agreed together.",
+      },
+      { title: "Handover & 30-day support", body: handover },
+    ],
+  },
+  install: {
+    title: "From first call to working system in three steps.",
+    steps: [
+      ...contactAndQuote,
+      { title: "Installation & 30-day support", body: `We install and test. ${handover}` },
+    ],
+  },
+  setup: {
+    title: "From first call to working system in three steps.",
+    steps: [
+      ...contactAndQuote,
+      { title: "Setup & 30-day support", body: `We set up and test. ${handover}` },
+    ],
+  },
+};
+
+/** A service's own FAQs, the survey answer where a survey applies, and support */
 export function serviceFaqs(service: Service): Faq[] {
   return [
     ...service.faqs,
-    surveyFaq,
+    ...(service.process === "survey" ? [surveyFaq] : []),
     {
       q: "What support do I get after installation?",
-      a: supportText(service.supportExtras),
+      a: serviceSupport(service),
     },
   ];
 }
@@ -62,11 +123,14 @@ export function serviceAssurances(service: Service) {
     ? "show you how to use it (including phone viewing)"
     : "show you how to use it";
   return [
-    { title: "Planned with you first", body: planText },
+    {
+      title: "Planned with you first",
+      body: service.process === "survey" ? planText : quoteFirstText,
+    },
     {
       title: "Proper handover",
       body: `We walk you through the system, ${how}, and hand over all passwords to you only.`,
     },
-    { title: SUPPORT_TITLE, body: supportText(service.supportExtras) },
+    { title: SUPPORT_TITLE, body: serviceSupport(service) },
   ];
 }

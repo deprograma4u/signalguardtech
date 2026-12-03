@@ -7,6 +7,7 @@ import { ServicesGrid } from "@/components/sections/ServicesGrid";
 import { StatusPill } from "@/components/trust/StatusPill";
 import { servicesHero, servicesList } from "@/content/services-page";
 import { site } from "@/content/site";
+import { quoteMessage } from "@/lib/whatsapp";
 
 const { title, description } = servicesHero.seo;
 const fullTitle = `${title} | ${site.name}`;
@@ -34,7 +35,7 @@ export default function ServicesPage() {
         top={<StatusPill>{servicesHero.status}</StatusPill>}
         title={servicesHero.title}
         subline={servicesHero.subline}
-        quoteHref={site.routes.quote}
+        quoteMessage={quoteMessage()}
       />
       <ServicesGrid header={servicesList} />
       <BundleHighlight />

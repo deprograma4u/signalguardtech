@@ -5,7 +5,7 @@ import { Icon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { primaryNav, primaryPhone, site } from "@/content/site";
 import { cn } from "@/lib/utils";
-import { telHref } from "@/lib/whatsapp";
+import { buildWhatsAppLink, quoteMessage, telHref } from "@/lib/whatsapp";
 import { MobileMenu } from "./MobileMenu";
 import { NavbarShell } from "./NavbarShell";
 import { NavDropdown } from "./NavDropdown";
@@ -72,7 +72,9 @@ export function Navbar() {
             <span className="hidden xl:inline">{primaryPhone.display}</span>
           </a>
           <Button asChild className="hidden h-11 px-4 font-semibold sm:inline-flex">
-            <Link href={site.routes.quote}>Get a Quote</Link>
+            <a href={buildWhatsAppLink(quoteMessage())} target="_blank" rel="noopener noreferrer">
+              Get a Quote
+            </a>
           </Button>
           <MobileMenu />
         </div>

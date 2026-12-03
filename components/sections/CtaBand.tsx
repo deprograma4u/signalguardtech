@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons";
 import { Section } from "@/components/layout/Section";
@@ -6,7 +5,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/button";
 import { ctaBand, hero } from "@/content/home";
 import { site } from "@/content/site";
-import { buildWhatsAppLink, telHref } from "@/lib/whatsapp";
+import { buildWhatsAppLink, quoteMessage, telHref } from "@/lib/whatsapp";
 
 export function CtaBand() {
   return (
@@ -23,10 +22,14 @@ export function CtaBand() {
         <p className="mt-4 text-lg text-pretty text-white/75">{ctaBand.body}</p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <Button asChild size="lg" className="h-12 px-6 text-base font-semibold">
-            <Link href={site.routes.quote}>
+            <a
+              href={buildWhatsAppLink(quoteMessage(ctaBand.quoteTopic))}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               {ctaBand.primaryCta}
               <ArrowRight aria-hidden data-icon="inline-end" />
-            </Link>
+            </a>
           </Button>
           <Button asChild size="lg" variant="outline" className="h-12 px-6 text-base">
             <a href={buildWhatsAppLink(hero.whatsappMessage)} target="_blank" rel="noopener noreferrer">

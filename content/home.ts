@@ -1,4 +1,4 @@
-import { planText, SUPPORT_TITLE, supportTextFull } from "./policies";
+import { SUPPORT_TITLE, supportTextFull } from "./policies";
 
 /**
  * Home page copy that isn't owned by another content file.
@@ -21,7 +21,7 @@ export type TrustItem = { label: string; icon: "map-pin" | "globe" | "zap" | "ca
 export const trustStrip: TrustItem[] = [
   { label: "Based in Tamale", icon: "map-pin" },
   { label: "Serving all of Ghana", icon: "globe" },
-  { label: "Fast response", icon: "zap" },
+  { label: "Quick response within Tamale", icon: "zap" },
   { label: "Clean, professional installs", icon: "cable" },
 ];
 
@@ -55,13 +55,13 @@ export const bundleSection = {
 export const servicesSection = {
   eyebrow: "What we do",
   title: "Security, connectivity and software for homes and businesses.",
-  lead: "Five services, one trusted team. Every installation starts with a paid site survey and ends with a proper handover.",
+  lead: "Five services, one trusted team. Every installation is planned with you first and ends with a proper handover.",
 };
 
 export const softwareSection = {
   eyebrow: "Software",
   title: "Built in Ghana, for Ghanaian businesses.",
-  lead: "SignalGuard POS keeps selling when the internet goes off, handles retail and wholesale, and comes with 30 days free support.",
+  lead: "SignalGuard POS keeps selling when the internet goes off, handles retail and wholesale, and comes with ongoing support while your subscription is active.",
 };
 
 export const whyUs = {
@@ -70,7 +70,7 @@ export const whyUs = {
   points: [
     {
       title: "CCTV and POS from one provider",
-      body: "We install the cameras and supply the POS software, so we can offer bundle discounts no single-service company can match.",
+      body: "Because we install CCTV and supply POS, we can offer bundle discounts.",
     },
     {
       title: SUPPORT_TITLE,
@@ -87,27 +87,9 @@ export const whyUs = {
   ],
 };
 
-export const process = {
-  eyebrow: "How it works",
-  title: "From site survey to handover in four steps.",
-  steps: [
-    {
-      title: "Paid site survey",
-      body: "A professional on-site assessment with a written plan and quote. The survey fee is deducted from your installation if you go ahead with us.",
-    },
-    {
-      title: "Proposed plan & your input",
-      body: planText,
-    },
-    {
-      title: "Installation",
-      body: "We install and test everything in the plan we agreed together.",
-    },
-    {
-      title: "Handover & 30-day support",
-      body: "We walk you through the system, show you how to use it and hand over all passwords to you only. Your 30 days free support follows.",
-    },
-  ],
+/** The steps themselves are in content/policies.ts */
+export const processSection = {
+  lead: "For CCTV, intercom, Starlink and network installations, and the Business Bundle.",
 };
 
 export const projectsSection = {
@@ -125,4 +107,5 @@ export const ctaBand = {
   title: "Opening a shop or upgrading one?",
   body: "Get CCTV and SignalGuard POS together and save. Call, chat or request a quote.",
   primaryCta: "Request a Quote",
+  quoteTopic: "the Business Bundle (CCTV + POS)",
 };

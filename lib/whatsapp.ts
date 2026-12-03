@@ -10,6 +10,16 @@ export function buildWhatsAppLink(message?: string): string {
   return text ? `${base}?text=${encodeURIComponent(text)}` : base;
 }
 
+/**
+ * Prefilled quote request. Until Phase 4 builds /request-quote, every
+ * "Get a Quote" button opens WhatsApp with this message.
+ */
+export function quoteMessage(topic?: string): string {
+  return topic
+    ? `Hello SignalGuard, I'd like a quote for ${topic}.`
+    : "Hello SignalGuard, I'd like a quote.";
+}
+
 /** tel: href for a phone number in E.164 form */
 export function telHref(e164: string): string {
   return `tel:${e164}`;

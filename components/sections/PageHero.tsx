@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons";
 import { Section } from "@/components/layout/Section";
@@ -11,7 +10,7 @@ export function PageHero({
   top,
   title,
   subline,
-  quoteHref,
+  quoteMessage,
   whatsappMessage,
   aside,
 }: {
@@ -19,7 +18,8 @@ export function PageHero({
   top: React.ReactNode;
   title: string;
   subline: string;
-  quoteHref: string;
+  /** Prefilled WhatsApp text for the main button */
+  quoteMessage: string;
   whatsappMessage?: string;
   aside?: React.ReactNode;
 }) {
@@ -47,10 +47,10 @@ export function PageHero({
         </p>
         <div className="mt-7 flex flex-col gap-3 sm:flex-row">
           <Button asChild size="lg" className="h-12 px-6 text-base font-semibold">
-            <Link href={quoteHref}>
+            <a href={buildWhatsAppLink(quoteMessage)} target="_blank" rel="noopener noreferrer">
               Get a Quote
               <ArrowRight aria-hidden data-icon="inline-end" />
-            </Link>
+            </a>
           </Button>
           <Button asChild size="lg" variant="outline" className="h-12 px-6 text-base">
             <a

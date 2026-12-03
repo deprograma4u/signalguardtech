@@ -10,7 +10,7 @@ import { StatusPill } from "@/components/trust/StatusPill";
 import { securityPromise } from "@/content/promise";
 
 /*
- * Internal preview of the trust kit. Not linked anywhere, noindex, and must be
+ * Internal preview of the trust kit. 404 in production (next.config.ts), noindex, and must be
  * left out of app/sitemap.ts (Phase 6).
  */
 export const metadata: Metadata = {

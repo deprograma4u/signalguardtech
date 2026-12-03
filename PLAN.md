@@ -170,13 +170,13 @@ Confident, calm, specific. Talk about outcomes and protection, not jargon.
 2. **Hero:** dark "control room" hero (see 2b) with headline + tagline + 2 CTAs (**Get the Business Bundle** / **Chat on WhatsApp**) + the live-monitoring panel (camera feeds + POS widget).
    - Example headline: *"Security You Can See. Systems You Can Trust."* or *"Protect Your Business and Run It Smarter: CCTV + POS from One Trusted Team."*
    - Sub-line: *"Businesses that install CCTV and our POS together save big on both."*
-3. **Trust strip:** "Based in Tamale · Serving all of Ghana · Fast response · Clean, professional installs"
+3. **Trust strip:** "Based in Tamale · Serving all of Ghana · Quick response within Tamale · Clean, professional installs"
 3b. **Our Security Promise:** 6 short commitments on glass cards with shield icons (see 2b).
 4. **Business Bundle highlight** (orange-accented band): CCTV icon + POS icon → "Bundle discount" badge, 3 benefits (one installer, one support line, lower total cost) → **[See the Bundle]**.
 5. **Services grid:** 5 cards (icon, title, one line of description, "Learn more →").
 6. **Software showcase:** SignalGuard POS card (screenshot, 3 key features, **[Try Demo]** + **[View all software]**).
 7. **Why choose SignalGuard:** 4 points. Lead with "Hardware *and* software from one provider, with bundle discounts", then 30 days free support, nationwide coverage, quality installs.
-8. **How it works:** 1. Paid site survey → 2. Proposed plan & your input → 3. Installation → 4. Handover & 30-day support.
+8. **How it works:** 1. Paid site survey → 2. Proposed plan & your input → 3. Installation → 4. Handover & 30-day support. (Satellite TV and software: Contact us → Quote → Installation/Setup & 30-day support, no paid survey.)
 9. **Recent projects:** 3–6 photos with the location and job type.
 10. **Testimonials:** 3 quotes (collect these from real clients with their permission).
 11. **CTA band:** "Opening a shop or upgrading one? Get CCTV + POS together and save." + phones.
@@ -187,7 +187,7 @@ Confident, calm, specific. Talk about outcomes and protection, not jargon.
 - "What we do": bullet list
 - "Ideal for": homes, shops, offices, schools, churches/mosques, hotels
 - Packages or options (e.g. 4-camera kit, 8-camera kit). **Prices are optional.** "Request a quote" works fine.
-- Process steps
+- Process steps (`service.process` picks the survey or no-survey steps)
 - Gallery (filtered to this service)
 - FAQs for this service (also good for SEO)
 - Quote CTA with the service already selected in the form
@@ -500,7 +500,7 @@ export const site = {
 - [ ] 3+ client testimonials (name, town, one or two sentences, with permission)
 - [ ] Brands you install (Hikvision, Dahua, etc.), if you want to show them
 - [ ] Coverage area and typical response time
-- [ ] Business hours
+- [x] Business hours
 - [ ] Packages or starting prices for each service (optional)
 - [ ] Decide on the domain name and buy it
 

@@ -117,9 +117,15 @@ export async function Footer() {
               <MapPin aria-hidden className="size-4 shrink-0 text-cyan-400" />
               {site.location.full}
             </li>
-            <li className="flex min-h-9 items-center gap-2">
-              <Clock aria-hidden className="size-4 shrink-0 text-cyan-400" />
-              {site.hours}
+            <li className="flex gap-2 py-1.5">
+              <Clock aria-hidden className="mt-0.5 size-4 shrink-0 text-cyan-400" />
+              <span className="leading-relaxed">
+                {site.hours.regular}
+                <br />
+                {site.hours.sunday}
+                <br />
+                {site.hours.emergency}
+              </span>
             </li>
           </ul>
         </div>

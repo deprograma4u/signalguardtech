@@ -12,12 +12,12 @@ export const site = {
     "CCTV installation, SignalGuard POS, satellite TV, intercom and Starlink networking from Tamale, serving businesses and homes across Ghana.",
 
   phones: [
-    { e164: "+233550450337", display: "+233 55 045 0337" },
     { e164: "+233550857175", display: "+233 55 085 7175" },
+    { e164: "+233550450337", display: "+233 55 045 0337" },
   ] satisfies Phone[],
 
   /** WhatsApp number in wa.me format (country code, no +) */
-  whatsapp: "233550450337",
+  whatsapp: "233550857175",
   whatsappDefaultMessage:
     "Hello SignalGuard, I'd like to ask about your services.",
 
@@ -43,8 +43,13 @@ export const site = {
     full: "Tamale, Northern Region, Ghana",
   },
 
-  // TODO(owner): replace with real business hours before launch.
-  hours: "Mon–Sat · hours to be confirmed",
+  hours: {
+    regular: "Mon–Sat 8:00am–6:00pm",
+    sunday: "Sun by appointment",
+    emergency: "No emergency call-outs",
+    /** schema.org openingHours. Sunday is by appointment, so it isn't listed. */
+    schema: "Mo-Sa 08:00-18:00",
+  },
 
   /** Towns we mention for local SEO and the coverage list */
   areasServed: ["Tamale", "Savelugu", "Tolon", "Yendi", "Bolgatanga"],

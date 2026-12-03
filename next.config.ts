@@ -74,6 +74,8 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
+        // Internal previews exist in development only
+        ...(isDev ? [] : [{ source: "/dev/:path*", destination: "/404-dev" }]),
         {
           source: `/services/:slug((?!(?:${knownServices}))[^/]+)`,
           destination: "/404-unknown-service",

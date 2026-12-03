@@ -14,13 +14,14 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { GlassCard } from "@/components/trust/GlassCard";
 import { Button } from "@/components/ui/button";
 import { gallery } from "@/content/gallery";
-import { serviceAssurances, serviceFaqs } from "@/content/policies";
+import { processes, serviceAssurances, serviceFaqs } from "@/content/policies";
 import { projects } from "@/content/projects";
 import { getService, services } from "@/content/services";
 import { crossLinks } from "@/content/services-page";
 import { site } from "@/content/site";
 import type { Faq, Service } from "@/content/types";
 import { cn } from "@/lib/utils";
+import { quoteMessage } from "@/lib/whatsapp";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -73,7 +74,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         top={<Breadcrumb current={service.shortTitle} />}
         title={service.title}
         subline={service.short}
-        quoteHref={`${site.routes.quote}?service=${service.slug}`}
+        quoteMessage={quoteMessage(service.title)}
         whatsappMessage={`Hello SignalGuard, I'd like to ask about ${service.title}.`}
         aside={
           <GlassCard glow className="p-6">
@@ -164,7 +165,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </Section>
       )}
 
-      <Process />
+      <Process content={processes[service.process]} />
 
       {photos.length > 0 && (
         <Section variant="white" aria-labelledby="gallery-title">

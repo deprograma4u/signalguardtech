@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/sheet";
 import { primaryNav, primaryPhone, site } from "@/content/site";
 import { cn } from "@/lib/utils";
-import { buildWhatsAppLink, telHref } from "@/lib/whatsapp";
+import { buildWhatsAppLink, quoteMessage, telHref } from "@/lib/whatsapp";
 import { serviceItems, softwareItems } from "./nav-data";
 
 const rowClass =
@@ -68,7 +68,9 @@ export default function MobileMenuSheet({
           </Button>
           <Button asChild className="col-span-2 h-11 font-semibold">
             <SheetClose asChild>
-              <Link href={site.routes.quote}>Get a Quote</Link>
+              <a href={buildWhatsAppLink(quoteMessage())} target="_blank" rel="noopener noreferrer">
+                Get a Quote
+              </a>
             </SheetClose>
           </Button>
         </div>

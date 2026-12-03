@@ -10,6 +10,8 @@ import { SoftwareShowcase } from "@/components/sections/SoftwareShowcase";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { TrustStrip } from "@/components/sections/TrustStrip";
 import { WhyUs } from "@/components/sections/WhyUs";
+import { processSection } from "@/content/home";
+import { processes } from "@/content/policies";
 import { site } from "@/content/site";
 
 const title = `CCTV Installation & POS Systems in ${site.location.city} | ${site.name}`;
@@ -46,7 +48,7 @@ export default function Home() {
       <ServicesGrid />
       <SoftwareShowcase />
       <WhyUs />
-      <Process />
+      <Process content={processes.survey} lead={processSection.lead} />
       <ProjectsPreview />
       <Testimonials />
       <CtaBand />
