@@ -88,7 +88,7 @@ Picture a modern security operations centre: dark, calm, precise, always watchin
   3. Remote viewing is set up securely (strong passwords, updated firmware, no open ports left exposed).
   4. Our technicians are identifiable and work by appointment.
   5. Your POS data is backed up and belongs to you.
-  6. 30 days free support after installation (wording in `content/policies.ts`), then support on request.
+  6. 30 days free support after installation; POS subscribers get ongoing support while subscribed; other support on request (wording in `content/policies.ts`).
 - **Installation standards:** neat cabling, labelled cables, weatherproofing, a handover walkthrough, a written warranty period.
 - **Brands we install** (Hikvision, Dahua, etc.): only brands you actually use.
 - **Real numbers** once you have them ("40+ installations", "15 businesses on SignalGuard POS"). Until then, leave counters out rather than inventing them.
@@ -217,7 +217,7 @@ This is the most important sales page.
   |---|---|---|---|
   | Starter Shop | 4 cameras + DVR | SignalGuard POS, 1 till | X% off |
   | Growing Business | 8 cameras + NVR | POS, 2–3 tills | Y% off |
-  | Multi-branch / Wholesale | Custom | POS with retail + wholesale pricing (multi-shop: unconfirmed) | Ask for bundle pricing |
+  | Multi-branch / Wholesale | Custom | POS multi-shop + wholesale | Ask for bundle pricing |
 - What's included: paid survey (fee deducted from the installation), installation, POS setup, staff training, 30 days free support (`includes` and `bundleFaqs` in `content/bundles.ts`)
 - Optional add-ons: Starlink / network setup, intercom
 - Testimonials from businesses (once you have them)

@@ -1,4 +1,4 @@
-import { POS_SUPPORT, SUPPORT_TITLE } from "./policies";
+import { POS_SUPPORT, SUPPORT_TITLE, supportText, supportTextFull } from "./policies";
 import type { SoftwareProduct } from "./types";
 
 /**
@@ -23,9 +23,10 @@ export const software: SoftwareProduct[] = [
     features: [
       "Works offline",
       "Multiple tills",
+      "Multi-shop support",
       "Retail and wholesale pricing",
-      "Stock management",
-      "Sales reports",
+      "Stock management with low-stock alerts",
+      "Daily and monthly sales reports",
       "Cloud sync and backup",
     ],
     screenshots: [],
@@ -50,7 +51,7 @@ export const software: SoftwareProduct[] = [
       "Installation",
       "Importing your products",
       "Training your cashiers",
-      `${SUPPORT_TITLE} on the installation, then ongoing support while your subscription is active`,
+      supportTextFull,
     ],
     applicationCategory: "BusinessApplication",
     bundleEligible: true,
@@ -100,7 +101,7 @@ export const software: SoftwareProduct[] = [
       `Training and ${SUPPORT_TITLE}`,
     ],
     screenshots: [],
-    setup: ["Scoping the system with you", "Installation", "Training", SUPPORT_TITLE],
+    setup: ["Scoping the system with you", "Installation", "Training", supportText()],
     bundleEligible: false,
     faqs: [
       {

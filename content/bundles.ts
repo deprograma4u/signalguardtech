@@ -1,4 +1,4 @@
-import { POS_SUPPORT, SUPPORT_TITLE, supportTextFull, surveyFaq, surveyText } from "./policies";
+import { SUPPORT_TITLE, supportTextFull, surveyFaq, surveyText } from "./policies";
 import type { Bundle, Faq } from "./types";
 
 // TODO(owner): replace "Ask for bundle pricing" with real figures (e.g. "Save 15%")
@@ -62,7 +62,6 @@ export const bundleIncludes = {
     { title: "POS setup", body: "SignalGuard POS installed and your products imported." },
     { title: "Staff training", body: "We train your staff on SignalGuard POS." },
     { title: SUPPORT_TITLE, body: supportTextFull },
-    { title: "POS support", body: `${POS_SUPPORT}.` },
   ],
 };
 
@@ -125,7 +124,7 @@ export const bundles: Bundle[] = [
     name: "Multi-branch / Wholesale",
     forWho: "Wholesalers and businesses with more than one location",
     cctv: "Custom, planned per site",
-    pos: "SignalGuard POS with retail and wholesale pricing",
+    pos: "SignalGuard POS, multi-shop + wholesale",
     discountLabel: ASK,
   },
 ];

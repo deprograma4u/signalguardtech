@@ -27,8 +27,15 @@ const supportExtraText: Record<SupportExtra, string> = {
   pos: "retraining your staff on SignalGuard POS",
 };
 
-/** The support definition, limited to the items that apply */
+/** The owner's support wording. The POS sentence appears only where POS applies. */
 export function supportText(extras: SupportExtra[] = []) {
+  return extras.includes("pos")
+    ? "Free support for 30 days after installation. SignalGuard POS subscribers also get ongoing support while their subscription is active. Other support after 30 days is available on request."
+    : "Free support for 30 days after installation. Support after 30 days is available on request.";
+}
+
+/** What the 30 days cover, limited to the items that apply (support FAQ only) */
+function supportCovers(extras: SupportExtra[] = []) {
   const items = [
     "fixing faults",
     "adjusting settings",
@@ -38,22 +45,14 @@ export function supportText(extras: SupportExtra[] = []) {
     items.length > 2
       ? `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`
       : items.join(" and ");
-  return `Free support for 30 days after installation: ${list}. After that, support is available on request.`;
+  return `The 30 days cover ${list}.`;
 }
 
-/** CCTV and POS together: the complete definition */
+/** CCTV and POS together: the complete wording */
 export const supportTextFull = supportText(["cctv", "pos"]);
 
 /** For paying POS subscribers. 30-day support is for installation work only. */
 export const POS_SUPPORT = "Ongoing support while your subscription is active";
-
-/** 30-day support for one service, plus what POS subscribers get */
-function serviceSupport(service: Service) {
-  const text = supportText(service.supportExtras);
-  return service.supportExtras?.includes("pos")
-    ? `${text} SignalGuard POS subscribers get ongoing support while the subscription is active.`
-    : text;
-}
 
 const quoteFirstText =
   "You tell us what you need, and we agree a quote with you before any work starts.";
@@ -112,7 +111,7 @@ export function serviceFaqs(service: Service): Faq[] {
     ...(service.process === "survey" ? [surveyFaq] : []),
     {
       q: "What support do I get after installation?",
-      a: serviceSupport(service),
+      a: `${supportText(service.supportExtras)} ${supportCovers(service.supportExtras)}`,
     },
   ];
 }
@@ -131,6 +130,6 @@ export function serviceAssurances(service: Service) {
       title: "Proper handover",
       body: `We walk you through the system, ${how}, and hand over all passwords to you only.`,
     },
-    { title: SUPPORT_TITLE, body: serviceSupport(service) },
+    { title: SUPPORT_TITLE, body: supportText(service.supportExtras) },
   ];
 }
