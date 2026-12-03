@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { services } from "./content/services";
+import { software } from "./content/software";
 
 const isDev = process.env.NODE_ENV === "development";
 
@@ -49,12 +50,13 @@ const securityHeaders = [
 ];
 
 /**
- * Unknown /services/<slug> URLs must return HTTP 404. With Cache Components the
+ * Unknown /services/<slug> and /software/<slug> URLs must return HTTP 404. With Cache Components the
  * page's own notFound() runs after the static shell is sent (status 200, a "soft
  * 404") and `dynamicParams = false` isn't available, so unknown slugs are
  * rewritten to a path that doesn't exist before the route is matched.
  */
-const knownServices = services.map((s) => `${s.slug}$`).join("|");
+const notOneOf = (items: { slug: string }[]) =>
+  `((?!(?:${items.map((x) => `${x.slug}$`).join("|")}))[^/]+)`;
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -77,8 +79,12 @@ const nextConfig: NextConfig = {
         // Internal previews exist in development only
         ...(isDev ? [] : [{ source: "/dev/:path*", destination: "/404-dev" }]),
         {
-          source: `/services/:slug((?!(?:${knownServices}))[^/]+)`,
+          source: `/services/:slug${notOneOf(services)}`,
           destination: "/404-unknown-service",
+        },
+        {
+          source: `/software/:slug${notOneOf(software)}`,
+          destination: "/404-unknown-software",
         },
       ],
       afterFiles: [],

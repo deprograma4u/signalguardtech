@@ -19,13 +19,14 @@ export const software: SoftwareProduct[] = [
       "Liquor and drinks stores",
       "Wholesalers",
     ],
+    // Owner-confirmed list. Don't add a feature without confirmation.
     features: [
-      "Works offline and syncs to the cloud when you're back online",
-      "Multiple tills in one shop",
+      "Works offline",
+      "Multiple tills",
       "Retail and wholesale pricing",
-      "Stock management with low-stock alerts",
-      "Daily and monthly sales reports",
-      "Your data is backed up and belongs to you",
+      "Stock management",
+      "Sales reports",
+      "Cloud sync and backup",
     ],
     screenshots: [],
     // TODO(owner): set to the live Vercel demo URL. The "Try Demo" button stays hidden until then.
@@ -33,18 +34,25 @@ export const software: SoftwareProduct[] = [
     plans: [
       {
         name: "Monthly",
-        includes: ["All POS features", "Cloud backup", POS_SUPPORT],
+        includes: ["All POS features", "Cloud sync and backup", POS_SUPPORT],
       },
       {
         name: "Yearly",
         includes: [
           "All POS features",
-          "Cloud backup",
+          "Cloud sync and backup",
           POS_SUPPORT,
           "Pay once for the year",
         ],
       },
     ],
+    setup: [
+      "Installation",
+      "Importing your products",
+      "Training your cashiers",
+      `${SUPPORT_TITLE} on the installation, then ongoing support while your subscription is active`,
+    ],
+    applicationCategory: "BusinessApplication",
     bundleEligible: true,
     faqs: [
       {
@@ -92,6 +100,7 @@ export const software: SoftwareProduct[] = [
       `Training and ${SUPPORT_TITLE}`,
     ],
     screenshots: [],
+    setup: ["Scoping the system with you", "Installation", "Training", SUPPORT_TITLE],
     bundleEligible: false,
     faqs: [
       {

@@ -33,7 +33,7 @@ export const promiseSection = {
 
 export const bundleSection = {
   eyebrow: "Business Bundle",
-  title: "CCTV + POS from one team. One price, real savings.",
+  title: "CCTV + POS from one team. Real savings.",
   lead: "Protect your stock and cash, and track every sale. Businesses that take both together get a bundle discount on the whole setup.",
   benefits: [
     {
@@ -108,4 +108,5 @@ export const ctaBand = {
   body: "Get CCTV and SignalGuard POS together and save. Call, chat or request a quote.",
   primaryCta: "Request a Quote",
   quoteTopic: "the Business Bundle (CCTV + POS)",
+  whatsappMessage: hero.whatsappMessage,
 };

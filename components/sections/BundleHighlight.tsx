@@ -60,7 +60,7 @@ export function BundleHighlight() {
 
           <ul className="mt-6 divide-y divide-white/10 rounded-xl ring-1 ring-white/10">
             {bundles.map((b) => (
-              <li key={b.slug} className="flex items-start justify-between gap-4 p-4">
+              <li key={b.slug} className="flex flex-col items-start gap-2 p-4 sm:flex-row sm:justify-between sm:gap-4">
                 <div>
                   <p className="font-semibold">{b.name}</p>
                   <p className="text-sm text-white/65">

@@ -70,6 +70,10 @@ export type SoftwareProduct = {
   /** Only set once a working demo exists. The UI hides the demo button while undefined. */
   demoUrl?: string;
   plans?: { name: "Monthly" | "Yearly"; price?: string; includes: string[] }[];
+  /** What setting it up includes */
+  setup: string[];
+  /** Set only for real software (SoftwareApplication JSON-LD), not for bespoke work */
+  applicationCategory?: string;
   /** Shows the "Add CCTV and save" box */
   bundleEligible: boolean;
   faqs: Faq[];
@@ -83,7 +87,6 @@ export type Bundle = {
   cctv: string;
   pos: string;
   discountLabel: string;
-  includes: string[];
   highlighted?: boolean;
 };
 

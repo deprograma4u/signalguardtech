@@ -74,6 +74,11 @@ export async function Footer() {
                 Business Bundle
               </Link>
             </li>
+            <li>
+              <Link href={site.routes.software} className={linkClass}>
+                All software
+              </Link>
+            </li>
             {software.map((p) => (
               <li key={p.slug}>
                 <Link href={`${site.routes.software}/${p.slug}`} className={linkClass}>

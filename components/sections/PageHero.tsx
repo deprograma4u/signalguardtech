@@ -11,7 +11,9 @@ export function PageHero({
   title,
   subline,
   quoteMessage,
+  quoteLabel = "Get a Quote",
   whatsappMessage,
+  secondary,
   aside,
 }: {
   /** Breadcrumb or status pill above the heading */
@@ -20,7 +22,10 @@ export function PageHero({
   subline: string;
   /** Prefilled WhatsApp text for the main button */
   quoteMessage: string;
+  quoteLabel?: string;
   whatsappMessage?: string;
+  /** Replaces the "Chat on WhatsApp" button */
+  secondary?: React.ReactNode;
   aside?: React.ReactNode;
 }) {
   return (
@@ -48,20 +53,22 @@ export function PageHero({
         <div className="mt-7 flex flex-col gap-3 sm:flex-row">
           <Button asChild size="lg" className="h-12 px-6 text-base font-semibold">
             <a href={buildWhatsAppLink(quoteMessage)} target="_blank" rel="noopener noreferrer">
-              Get a Quote
+              {quoteLabel}
               <ArrowRight aria-hidden data-icon="inline-end" />
             </a>
           </Button>
-          <Button asChild size="lg" variant="outline" className="h-12 px-6 text-base">
-            <a
-              href={buildWhatsAppLink(whatsappMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <WhatsAppIcon className="size-5 text-[#25D366]" />
-              Chat on WhatsApp
-            </a>
-          </Button>
+          {secondary ?? (
+            <Button asChild size="lg" variant="outline" className="h-12 px-6 text-base">
+              <a
+                href={buildWhatsAppLink(whatsappMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <WhatsAppIcon className="size-5 text-[#25D366]" />
+                Chat on WhatsApp
+              </a>
+            </Button>
+          )}
         </div>
       </div>
       {aside}

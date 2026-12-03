@@ -1,26 +1,26 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check, ChevronRight } from "lucide-react";
+import { Check } from "lucide-react";
 import { Icon } from "@/components/icons";
+import { Breadcrumb } from "@/components/layout/Breadcrumb";
 import { Section, SectionHeader } from "@/components/layout/Section";
 import { Reveal } from "@/components/motion/Reveal";
 import { FaqList } from "@/components/sections/FaqList";
+import { LinkBand } from "@/components/sections/LinkBand";
 import { PageHero } from "@/components/sections/PageHero";
 import { PhotoGrid, type PhotoTile } from "@/components/sections/PhotoGrid";
 import { Process } from "@/components/sections/Process";
 import { ServiceCard } from "@/components/sections/ServiceCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { GlassCard } from "@/components/trust/GlassCard";
-import { Button } from "@/components/ui/button";
 import { gallery } from "@/content/gallery";
 import { processes, serviceAssurances, serviceFaqs } from "@/content/policies";
 import { projects } from "@/content/projects";
 import { getService, services } from "@/content/services";
 import { crossLinks } from "@/content/services-page";
 import { site } from "@/content/site";
-import type { Faq, Service } from "@/content/types";
-import { cn } from "@/lib/utils";
+import { pageMetadata } from "@/lib/page-metadata";
+import { breadcrumbJsonLd, faqJsonLd } from "@/lib/structured-data";
 import { quoteMessage } from "@/lib/whatsapp";
 
 export function generateStaticParams() {
@@ -33,26 +33,12 @@ export async function generateMetadata({
   const service = getService((await params).slug);
   if (!service) notFound();
 
-  const title = `${service.title} in ${site.location.city}`;
-  const fullTitle = `${title} | ${site.name}`;
-  const { description, keywords } = service.seo;
-  const url = `${site.routes.services}/${service.slug}`;
-
-  return {
-    title,
-    description,
-    keywords,
-    alternates: { canonical: url },
-    openGraph: {
-      type: "website",
-      url,
-      siteName: site.name,
-      locale: "en_GH",
-      title: fullTitle,
-      description,
-    },
-    twitter: { card: "summary_large_image", title: fullTitle, description },
-  };
+  return pageMetadata({
+    title: `${service.title} in ${site.location.city}`,
+    description: service.seo.description,
+    keywords: service.seo.keywords,
+    path: `${site.routes.services}/${service.slug}`,
+  });
 }
 
 /* Rhythm: Hero D · Features W · Packages L · Process D · Gallery W · FAQ L · Cross-link D · Related W */
@@ -63,15 +49,16 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   const photos = photosFor(service.slug);
   const faqs = serviceFaqs(service);
   const crossLink = crossLinks[service.slug];
+  const parent = { name: "Services", href: site.routes.services };
   const path = `${site.routes.services}/${service.slug}`;
 
   return (
     <main>
-      <JsonLd data={breadcrumbJsonLd(service, path)} />
+      <JsonLd data={breadcrumbJsonLd([parent, { name: service.title, href: path }])} />
       <JsonLd data={faqJsonLd(faqs)} />
 
       <PageHero
-        top={<Breadcrumb current={service.shortTitle} />}
+        top={<Breadcrumb parents={[parent]} current={service.shortTitle} />}
         title={service.title}
         subline={service.short}
         quoteMessage={quoteMessage(service.title)}
@@ -182,34 +169,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
       <FaqList faqs={faqs} />
 
-      {crossLink && (
-        <Section
-          variant="glass"
-          glow="center"
-          spacing="none"
-          aria-labelledby="crosslink-title"
-          className="py-12 sm:py-14"
-          containerClassName="flex flex-col gap-6 md:flex-row md:items-center md:justify-between"
-        >
-          <div className="max-w-2xl">
-            <h2 id="crosslink-title" className="text-2xl font-bold sm:text-3xl">
-              {crossLink.title}
-            </h2>
-            <p className="mt-2 leading-relaxed text-white/75">{crossLink.body}</p>
-          </div>
-          <Button
-            asChild
-            size="lg"
-            variant={crossLink.offer ? "default" : "outline"}
-            className={cn("h-12 px-6 text-base", crossLink.offer && "font-semibold")}
-          >
-            <Link href={site.routes[crossLink.to]}>
-              {crossLink.cta}
-              <ArrowRight aria-hidden data-icon="inline-end" />
-            </Link>
-          </Button>
-        </Section>
-      )}
+      {crossLink && <LinkBand {...crossLink} href={site.routes[crossLink.to]} />}
 
       <Section variant="white" aria-labelledby="related-title">
         <Reveal>
@@ -255,60 +215,4 @@ function photosFor(slug: string): PhotoTile[] {
       caption: g.caption,
       focus: g.focus,
     }));
-}
-
-function Breadcrumb({ current }: { current: string }) {
-  const link =
-    "inline-flex min-h-11 items-center rounded-md underline-offset-4 hover:text-white hover:underline";
-  return (
-    <nav aria-label="Breadcrumb">
-      <ol className="flex flex-wrap items-center gap-x-1.5 text-sm text-white/70">
-        <li>
-          <Link href={site.routes.home} className={link}>
-            Home
-          </Link>
-        </li>
-        <li className="flex items-center gap-1.5">
-          <ChevronRight aria-hidden className="size-3.5" />
-          <Link href={site.routes.services} className={link}>
-            Services
-          </Link>
-        </li>
-        <li aria-current="page" className="flex items-center gap-1.5 text-white">
-          <ChevronRight aria-hidden className="size-3.5 text-white/70" />
-          {current}
-        </li>
-      </ol>
-    </nav>
-  );
-}
-
-function breadcrumbJsonLd(service: Service, path: string) {
-  const crumbs = [
-    { name: "Home", url: site.url },
-    { name: "Services", url: `${site.url}${site.routes.services}` },
-    { name: service.title, url: `${site.url}${path}` },
-  ];
-  return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: crumbs.map((c, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: c.name,
-      item: c.url,
-    })),
-  };
-}
-
-function faqJsonLd(faqs: Faq[]) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
 }

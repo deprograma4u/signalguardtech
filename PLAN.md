@@ -217,7 +217,7 @@ This is the most important sales page.
   |---|---|---|---|
   | Starter Shop | 4 cameras + DVR | SignalGuard POS, 1 till | X% off |
   | Growing Business | 8 cameras + NVR | POS, 2–3 tills | Y% off |
-  | Multi-branch / Wholesale | Custom | POS multi-shop + wholesale | Custom quote |
+  | Multi-branch / Wholesale | Custom | POS with retail + wholesale pricing (multi-shop: unconfirmed) | Ask for bundle pricing |
 - What's included: paid survey (fee deducted from the installation), installation, POS setup, staff training, 30 days free support (`includes` and `bundleFaqs` in `content/bundles.ts`)
 - Optional add-ons: Starlink / network setup, intercom
 - Testimonials from businesses (once you have them)
@@ -452,10 +452,10 @@ export const site = {
 - [x] `app/sitemap.ts` and `app/robots.ts` for built routes (add each new page to the sitemap as it ships)
 
 ### Phase 3b: Software & Business Bundle (1–2 days)
-- [ ] `/software` catalogue with status badges and demo links
-- [ ] `/software/[slug]` with plans, screenshots, bundle box, `SoftwareApplication` JSON-LD
-- [ ] `/business-bundle` page with tier cards, inclusions and a prefilled WhatsApp CTA
-- [ ] "Add CCTV and save" box reused on the POS page and the CCTV service page
+- [x] `/software` catalogue with status badges and demo links
+- [x] `/software/[slug]` with plans, screenshots, bundle box, `SoftwareApplication` (HTML/CSS sample screen until real screenshots and the demo URL arrive) JSON-LD
+- [x] `/business-bundle` page with tier cards, inclusions and a prefilled WhatsApp CTA
+- [x] "Add CCTV and save" box reused on the POS page and the CCTV service page
 
 ### Phase 4: Contact & quote (1 day)
 - [ ] EnquiryForm (react-hook-form + zod), pre-filled via `?service=slug` or `?bundle=slug`, with "Business bundle (CCTV + POS)" as a choice in the service select
