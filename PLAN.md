@@ -88,7 +88,7 @@ Picture a modern security operations centre: dark, calm, precise, always watchin
   3. Remote viewing is set up securely (strong passwords, updated firmware, no open ports left exposed).
   4. Our technicians are identifiable and work by appointment.
   5. Your POS data is backed up and belongs to you.
-  6. After-sales support: we respond, we fix, we follow up.
+  6. 30 days free support after installation (wording in `content/policies.ts`), then support on request.
 - **Installation standards:** neat cabling, labelled cables, weatherproofing, a handover walkthrough, a written warranty period.
 - **Brands we install** (Hikvision, Dahua, etc.): only brands you actually use.
 - **Real numbers** once you have them ("40+ installations", "15 businesses on SignalGuard POS"). Until then, leave counters out rather than inventing them.
@@ -175,8 +175,8 @@ Confident, calm, specific. Talk about outcomes and protection, not jargon.
 4. **Business Bundle highlight** (orange-accented band): CCTV icon + POS icon → "Bundle discount" badge, 3 benefits (one installer, one support line, lower total cost) → **[See the Bundle]**.
 5. **Services grid:** 5 cards (icon, title, one line of description, "Learn more →").
 6. **Software showcase:** SignalGuard POS card (screenshot, 3 key features, **[Try Demo]** + **[View all software]**).
-7. **Why choose SignalGuard:** 4 points. Lead with "Hardware *and* software from one provider, with bundle discounts", then after-sales support, nationwide coverage, quality installs.
-8. **How it works:** 1. Contact us → 2. Site survey → 3. Quote → 4. Installation & handover.
+7. **Why choose SignalGuard:** 4 points. Lead with "Hardware *and* software from one provider, with bundle discounts", then 30 days free support, nationwide coverage, quality installs.
+8. **How it works:** 1. Paid site survey → 2. Proposed plan & your input → 3. Installation → 4. Handover & 30-day support.
 9. **Recent projects:** 3–6 photos with the location and job type.
 10. **Testimonials:** 3 quotes (collect these from real clients with their permission).
 11. **CTA band:** "Opening a shop or upgrading one? Get CCTV + POS together and save." + phones.
@@ -193,7 +193,7 @@ Confident, calm, specific. Talk about outcomes and protection, not jargon.
 - Quote CTA with the service already selected in the form
 
 ### Software catalogue `/software`
-- Intro: "Software built in Ghana, for Ghanaian businesses: works offline, supports retail & wholesale, backed by local support."
+- Intro: "Software built in Ghana, for Ghanaian businesses: works offline, supports retail & wholesale, with 30 days free support."
 - Product cards from `content/software.ts`: logo/screenshot, name, who it's for, 3–4 key features, status badge (*Available* / *Coming soon* / *Custom*), **[Learn more]** + **[Try Demo]** where a demo exists.
 - "Need something custom?" band → quote form with `service=software-management-systems`.
 - Bundle reminder: "Buying POS for your shop? Add CCTV and get a bundle discount."
@@ -204,7 +204,7 @@ Confident, calm, specific. Talk about outcomes and protection, not jargon.
 - Key features (for SignalGuard POS: works offline, multiple tills, retail & wholesale pricing, stock management, sales reports, cloud sync)
 - Screenshot gallery
 - Plans: Monthly / Yearly subscription (show prices or "Contact for pricing")
-- What's included in setup: installation, data import, staff training, support
+- What's included in setup: installation, data import, staff training, 30 days free support
 - **Bundle box:** "Add CCTV installation and save X%"
 - FAQs + CTA
 
@@ -218,7 +218,7 @@ This is the most important sales page.
   | Starter Shop | 4 cameras + DVR | SignalGuard POS, 1 till | X% off |
   | Growing Business | 8 cameras + NVR | POS, 2–3 tills | Y% off |
   | Multi-branch / Wholesale | Custom | POS multi-shop + wholesale | Custom quote |
-- What's included: survey, installation, POS setup, staff training, after-sales support
+- What's included: paid survey (fee deducted from the installation), installation, POS setup, staff training, 30 days free support (`includes` and `bundleFaqs` in `content/bundles.ts`)
 - Optional add-ons: Starlink / network setup, intercom
 - Testimonials from businesses (once you have them)
 - Quote form preset to `?bundle=starter` etc. + WhatsApp CTA with a prefilled message: *"Hello SignalGuard, I'm interested in the CCTV + POS business bundle."*

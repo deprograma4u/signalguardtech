@@ -1,16 +1,20 @@
-import type { Bundle } from "./types";
+import { SUPPORT_TITLE, supportTextFull, surveyFaq, surveyText } from "./policies";
+import type { Bundle, Faq } from "./types";
 
 // TODO(owner): replace "Ask for bundle pricing" with real figures (e.g. "Save 15%")
 // once the discounts are decided. Components read discountLabel as-is.
 const ASK = "Ask for bundle pricing";
 
 const coreIncludes = [
-  "Free site survey",
+  surveyText,
   "CCTV installation and phone viewing setup",
   "SignalGuard POS setup and product import",
   "Staff training",
-  "One team for after-sales support",
+  `${SUPPORT_TITLE}. ${supportTextFull}`,
 ];
+
+/** For /business-bundle (Phase 3b) */
+export const bundleFaqs: Faq[] = [surveyFaq];
 
 export const bundles: Bundle[] = [
   {

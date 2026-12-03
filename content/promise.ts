@@ -1,3 +1,4 @@
+import { SUPPORT_TITLE, supportTextFull } from "./policies";
 import type { PromiseItem } from "./types";
 
 /** Our Security Promise (PLAN.md §2b). Keep every item true in practice. */
@@ -28,8 +29,8 @@ export const securityPromise: PromiseItem[] = [
     icon: "database-backup",
   },
   {
-    title: "Support after handover",
-    body: "We respond, we fix, and we follow up.",
+    title: SUPPORT_TITLE,
+    body: supportTextFull,
     icon: "headset",
   },
 ];

@@ -1,3 +1,4 @@
+import { SUPPORT_TITLE } from "./policies";
 import type { SoftwareProduct } from "./types";
 
 /**
@@ -32,14 +33,14 @@ export const software: SoftwareProduct[] = [
     plans: [
       {
         name: "Monthly",
-        includes: ["All POS features", "Cloud backup", "Local support"],
+        includes: ["All POS features", "Cloud backup", SUPPORT_TITLE],
       },
       {
         name: "Yearly",
         includes: [
           "All POS features",
           "Cloud backup",
-          "Local support",
+          SUPPORT_TITLE,
           "Pay once for the year",
         ],
       },
@@ -88,7 +89,7 @@ export const software: SoftwareProduct[] = [
       "Scoped with you before any building starts",
       "Inventory, records, billing or booking, depending on your needs",
       "Works on the devices you already have where possible",
-      "Training and local support after launch",
+      `Training and ${SUPPORT_TITLE}`,
     ],
     screenshots: [],
     bundleEligible: false,

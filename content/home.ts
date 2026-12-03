@@ -1,3 +1,5 @@
+import { planText, SUPPORT_TITLE, supportTextFull } from "./policies";
+
 /**
  * Home page copy that isn't owned by another content file.
  * No invented stats or claims: keep every line true in practice.
@@ -26,7 +28,7 @@ export const trustStrip: TrustItem[] = [
 export const promiseSection = {
   eyebrow: "Our Security Promise",
   title: "We protect your privacy as carefully as your property.",
-  lead: "Six commitments we keep on every job, from the first visit to long after handover.",
+  lead: "Six commitments we keep on every job, from the first visit to handover and the 30 days after it.",
 };
 
 export const bundleSection = {
@@ -40,7 +42,7 @@ export const bundleSection = {
     },
     {
       title: "One support line",
-      body: "If anything needs attention, you call one number and the same team fixes it.",
+      body: "If anything needs attention, you call one number and speak to the same team.",
     },
     {
       title: "Lower total cost",
@@ -53,13 +55,13 @@ export const bundleSection = {
 export const servicesSection = {
   eyebrow: "What we do",
   title: "Security, connectivity and software for homes and businesses.",
-  lead: "Five services, one trusted team. Every job starts with a site survey and ends with a proper handover.",
+  lead: "Five services, one trusted team. Every installation starts with a paid site survey and ends with a proper handover.",
 };
 
 export const softwareSection = {
   eyebrow: "Software",
   title: "Built in Ghana, for Ghanaian businesses.",
-  lead: "SignalGuard POS keeps selling when the internet goes off, handles retail and wholesale, and comes with local support.",
+  lead: "SignalGuard POS keeps selling when the internet goes off, handles retail and wholesale, and comes with 30 days free support.",
 };
 
 export const whyUs = {
@@ -71,8 +73,8 @@ export const whyUs = {
       body: "We install the cameras and supply the POS software, so we can offer bundle discounts no single-service company can match.",
     },
     {
-      title: "Support after handover",
-      body: "We don't disappear after installation. We respond, we fix, and we follow up.",
+      title: SUPPORT_TITLE,
+      body: supportTextFull,
     },
     {
       title: "Nationwide coverage",
@@ -87,23 +89,23 @@ export const whyUs = {
 
 export const process = {
   eyebrow: "How it works",
-  title: "From first call to handover in four steps.",
+  title: "From site survey to handover in four steps.",
   steps: [
     {
-      title: "Contact us",
-      body: "Call, WhatsApp or send a quote request. Tell us what you want to protect or improve.",
+      title: "Paid site survey",
+      body: "A professional on-site assessment with a written plan and quote. The survey fee is deducted from your installation if you go ahead with us.",
     },
     {
-      title: "Site survey",
-      body: "We visit, check the layout and plan camera positions, cabling and equipment with you.",
+      title: "Proposed plan & your input",
+      body: planText,
     },
     {
-      title: "Quote",
-      body: "You get a clear quote for exactly what was agreed, with the bundle discount if it applies.",
+      title: "Installation",
+      body: "We install and test everything in the plan we agreed together.",
     },
     {
-      title: "Installation & handover",
-      body: "We install, test, hand over every password and show you and your staff how to use it all.",
+      title: "Handover & 30-day support",
+      body: "We walk you through the system, show you how to use it and hand over all passwords to you only. Your 30 days free support follows.",
     },
   ],
 };

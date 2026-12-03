@@ -14,11 +14,12 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { GlassCard } from "@/components/trust/GlassCard";
 import { Button } from "@/components/ui/button";
 import { gallery } from "@/content/gallery";
+import { serviceAssurances, serviceFaqs } from "@/content/policies";
 import { projects } from "@/content/projects";
 import { getService, services } from "@/content/services";
-import { assurances, crossLinks } from "@/content/services-page";
+import { crossLinks } from "@/content/services-page";
 import { site } from "@/content/site";
-import type { Service } from "@/content/types";
+import type { Faq, Service } from "@/content/types";
 import { cn } from "@/lib/utils";
 
 export function generateStaticParams() {
@@ -59,13 +60,14 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   if (!service) notFound();
 
   const photos = photosFor(service.slug);
+  const faqs = serviceFaqs(service);
   const crossLink = crossLinks[service.slug];
   const path = `${site.routes.services}/${service.slug}`;
 
   return (
     <main>
       <JsonLd data={breadcrumbJsonLd(service, path)} />
-      {service.faqs.length > 0 && <JsonLd data={faqJsonLd(service)} />}
+      <JsonLd data={faqJsonLd(faqs)} />
 
       <PageHero
         top={<Breadcrumb current={service.shortTitle} />}
@@ -79,7 +81,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
               <Icon name={service.icon} className="size-7" />
             </span>
             <ul className="mt-6 space-y-4">
-              {assurances.map((a) => (
+              {serviceAssurances(service).map((a) => (
                 <li key={a.title} className="flex gap-3">
                   <Check aria-hidden className="mt-0.5 size-5 shrink-0 text-cyan-400" />
                   <span>
@@ -138,7 +140,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
               id="packages-title"
               eyebrow="Packages"
               title="A starting point for every size."
-              lead="Every site is different, so we confirm the final setup and price with you before any work starts."
+              lead="Every site is different, so we confirm the final setup and price with you before any installation starts."
             />
           </Reveal>
           <ul className="grid gap-4 md:grid-cols-3">
@@ -177,7 +179,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </Section>
       )}
 
-      <FaqList faqs={service.faqs} />
+      <FaqList faqs={faqs} />
 
       {crossLink && (
         <Section
@@ -298,11 +300,11 @@ function breadcrumbJsonLd(service: Service, path: string) {
   };
 }
 
-function faqJsonLd(service: Service) {
+function faqJsonLd(faqs: Faq[]) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: service.faqs.map((f) => ({
+    mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },

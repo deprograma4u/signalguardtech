@@ -25,13 +25,6 @@ export const promiseCompact = {
   link: "See all six commitments",
 };
 
-/** Shown in the hero of every service page */
-export const assurances = [
-  { title: "Planned with you first", body: "We agree what you need before any work starts." },
-  { title: "Proper handover", body: "We test everything and show you how to use it." },
-  { title: "Support afterwards", body: "We respond, we fix, and we follow up." },
-];
-
 /** Optional box on a service page, keyed by service slug */
 export const crossLinks: Partial<
   Record<

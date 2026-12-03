@@ -3,6 +3,8 @@
  * edited without touching components (PLAN.md §6).
  */
 
+import type { SupportExtra } from "./policies";
+
 /** Icons available to content files. Mapped to components in components/icons.tsx. */
 export type IconName =
   | "cctv"
@@ -46,6 +48,8 @@ export type Service = {
   idealFor: string[];
   packages?: { name: string; includes: string[]; priceFrom?: string }[];
   faqs: Faq[];
+  /** What 30-day support covers beyond faults and settings (content/policies.ts) */
+  supportExtras?: SupportExtra[];
   /** The page title is always "<title> in Tamale", built in app/services/[slug]/page.tsx */
   seo: Omit<Seo, "title">;
 };

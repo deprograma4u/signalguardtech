@@ -1,3 +1,4 @@
+import { SUPPORT_TITLE, surveyText } from "./policies";
 import type { Service } from "./types";
 
 /**
@@ -12,16 +13,17 @@ export const services: Service[] = [
     short:
       "HD cameras, recorders and secure phone viewing for shops, homes, offices and sites.",
     icon: "cctv",
+    supportExtras: ["cctv"],
     // TODO: add heroImage once there is a CCTV photo with client permission
     features: [
-      "Free site survey to plan camera positions and blind spots",
+      surveyText,
       "HD indoor and outdoor cameras with night vision",
       "DVR/NVR recorder sized to how many days of footage you want to keep",
       "Live viewing and playback on your phone, set up securely",
       "Neat, labelled cabling and weatherproofed outdoor connections",
       "Every default password changed, with the credentials handed only to you",
-      "Handover walkthrough so you and your staff know how to use the system",
-      "After-sales support for repairs, upgrades and extra cameras",
+      "Handover walkthrough: we show you how to use the system, including phone viewing",
+      SUPPORT_TITLE,
     ],
     idealFor: [
       "Shops and supermarkets",
@@ -54,7 +56,7 @@ export const services: Service[] = [
         name: "Custom system",
         includes: [
           "16+ cameras or multiple buildings",
-          "Planned after a site survey",
+          "Planned after a paid site survey",
           "Optional network and Starlink backhaul",
         ],
       },
@@ -62,7 +64,7 @@ export const services: Service[] = [
     faqs: [
       {
         q: "How many cameras does my shop need?",
-        a: "It depends on your entrances, till area, stock room and outside space. We do a site survey first and recommend the smallest setup that covers every important angle, so you don't pay for cameras you don't need.",
+        a: "It depends on your entrances, till area, stock room and outside space. We do a paid site survey first and recommend the smallest setup that covers every important angle, so you don't pay for cameras you don't need.",
       },
       {
         q: "Can I watch my cameras on my phone?",
@@ -79,7 +81,7 @@ export const services: Service[] = [
     ],
     seo: {
       description:
-        "Professional CCTV camera installation in Tamale and across Ghana. HD cameras, secure phone viewing, neat cabling and after-sales support.",
+        "Professional CCTV camera installation in Tamale and across Ghana. HD cameras, secure phone viewing, neat cabling and 30 days free support.",
       keywords: [
         "CCTV installation Tamale",
         "CCTV cameras Ghana",
@@ -201,7 +203,7 @@ export const services: Service[] = [
       },
       {
         q: "Can you extend Wi-Fi to the whole compound?",
-        a: "Yes. We plan access points and cabling after a site survey so coverage reaches the rooms and outdoor areas you need.",
+        a: "Yes. We plan access points and cabling after a paid site survey so coverage reaches the rooms and outdoor areas you need.",
       },
     ],
     seo: {
@@ -222,11 +224,12 @@ export const services: Service[] = [
     short:
       "SignalGuard POS and custom management software, installed and supported locally.",
     icon: "monitor-smartphone",
+    supportExtras: ["pos"],
     features: [
       "SignalGuard POS for retail and wholesale businesses",
       "Custom management systems built to order",
       "Installation, data import and staff training",
-      "Local support from the team that set it up",
+      `${SUPPORT_TITLE} from the team that set it up`,
     ],
     idealFor: [
       "Shops and supermarkets",
